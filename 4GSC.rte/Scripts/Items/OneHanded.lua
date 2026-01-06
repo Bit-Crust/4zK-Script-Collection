@@ -1,48 +1,119 @@
 function OneHandedScript:StartScript()
-	self.updateTimer = Timer();
+	for item in MovableMan.Items do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), false);
+		end
+	end
+
+	for item in MovableMan.AddedItems do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), false);
+		end
+	end
+
+	for actor in MovableMan.Actors do
+		self:CheckActorAndContents(actor, false);
+	end
+
+	for actor in MovableMan.AddedActors do
+		self:CheckActorAndContents(actor, false);
+	end
 end
+
+function OneHandedScript:EndScript()
+	for item in MovableMan.Items do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), true);
+		end
+	end
+
+	for item in MovableMan.AddedItems do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), true);
+		end
+	end
+
+	for actor in MovableMan.Actors do
+		self:CheckActorAndContents(actor, true);
+	end
+
+	for actor in MovableMan.AddedActors do
+		self:CheckActorAndContents(actor, true);
+	end
+end
+
 function OneHandedScript:UpdateScript()
-	if self.updateTimer:IsPastSimMS(100) then
-		self.updateTimer:Reset();
-		
-		local total = {};
-		for actor in MovableMan.Actors do
-			if IsAHuman(actor) and not actor:NumberValueExists("OneHandedScript") then
-				actor = ToAHuman(actor)
-				if actor.EquippedItem then
-					table.insert(total, actor.EquippedItem);
-				end
-				if actor.EquippedBGItem then
-					table.insert(total, actor.EquippedBGItem);
-				end
-				if actor.InventorySize > 0 then
-					for item in actor.Inventory do
-						table.insert(total, inventory);
-					end
-				end
-				actor:SetNumberValue("OneHandedScript", 1);
+	for item in MovableMan.AddedItems do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), false);
+		end
+	end
+
+	for actor in MovableMan.Actors do
+		self:CheckActorAndContents(actor, false);
+	end
+
+	for actor in MovableMan.AddedActors do
+		self:CheckActorAndContents(actor, false);
+	end
+end
+
+function OneHandedScript:CheckActorAndContents(actor, reverse)
+	if IsAHuman(actor) then
+		local human = ToAHuman(actor);
+		local fgItem = human.EquippedItem;
+		local bgItem = human.EquippedBGItem;
+
+		if IsHeldDevice(fgItem) then
+			self:MarkOneHanded(fgItem, reverse);
+		end
+
+		if IsHeldDevice(bgItem) then
+			self:MarkOneHanded(bgItem, reverse);
+		end
+	elseif IsACrab(actor) then
+		local turret = ToACrab(actor).Turret;
+
+		if turret then
+			for mountedDevice in turret:GetMountedDevices() do
+				self:MarkOneHanded(mountedDevice, reverse);
 			end
 		end
-		for item in MovableMan.Items do
-			if not item:NumberValueExists("OneHandedScript") then
-				table.insert(total, item);
-			end
+	end
+
+	for item in actor.Inventory do
+		if IsHeldDevice(item) then
+			self:MarkOneHanded(ToHeldDevice(item), reverse)
+		elseif IsActor(item) then
+			self:CheckActorAndContents(ToActor(item), reverse);
 		end
-		for i = 1, #total do
-			local item = total[i];
-			if item then
-				if IsHeldDevice(item) and not IsTDExplosive(item) then
-					item = ToHeldDevice(item);
-					item:SetOneHanded(true);
-					item:SetDualWieldable(true);
-					item.NoSupportFactor = 1.0;
-					item.StanceOffset = Vector((item.StanceOffset.X + item.SharpStanceOffset.X) * 0.5, (item.StanceOffset.Y + item.SharpStanceOffset.Y) * 0.5);
-				elseif IsTDExplosive(item) then
-					ToTDExplosive(item):SetOneHanded(true);
-					ToTDExplosive(item):SetDualWieldable(false);
-				end
-				ToMOSRotating(item):SetNumberValue("OneHandedScript", 1);
-			end
+	end
+end
+
+function OneHandedScript:MarkOneHanded(device, reverse)
+	if not reverse then
+		if not device:NumberValueExists("OneHandedScript") then
+			device:SetNumberValue("OneHandedScript", 1);
+			device:SetNumberValue("OneHandedScript_wasOneHanded", device:IsOneHanded() and 1 or -1);
+			device:SetNumberValue("OneHandedScript_wasDualWieldable", device:IsDualWieldable() and 1 or -1);
+			device:SetNumberValue("OneHandedScript_originalStanceOffsetX", device.StanceOffset.X);
+			device:SetNumberValue("OneHandedScript_originalStanceOffsetY", device.StanceOffset.Y);
+			
+			device:SetOneHanded(true);
+			device:SetDualWieldable(true);
+			device.StanceOffset = (device.StanceOffset + device.SharpStanceOffset) / 2;
+		end
+	else
+		if device:NumberValueExists("OneHandedScript") then
+			device:SetOneHanded(device:GetNumberValue("OneHandedScript_wasOneHanded") == 1);
+			device:SetDualWieldable(device:GetNumberValue("OneHandedScript_wasDualWieldable") == 1);
+			device.StanceOffset = Vector(device:GetNumberValue("OneHandedScript_originalStanceOffsetX"), device:GetNumberValue("OneHandedScript_originalStanceOffsetY"));
+			
+			device:RemoveNumberValue("OneHandedScript");
+			device:RemoveNumberValue("OneHandedScript_wasOneHanded");
+			device:RemoveNumberValue("OneHandedScript_wasDualWieldable");
+			device:RemoveNumberValue("OneHandedScript_originalStanceOffsetX");
+			device:RemoveNumberValue("OneHandedScript_originalStanceOffsetY");
 		end
 	end
 end

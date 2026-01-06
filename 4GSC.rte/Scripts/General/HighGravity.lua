@@ -1,3 +1,8 @@
 function HighGravityScript:StartScript()
-	SceneMan.Scene.GlobalAcc = Vector(SceneMan.Scene.GlobalAcc.X, SceneMan.Scene.GlobalAcc.Y * 1.35);
+	self.originalSceneAcc = SceneMan.Scene.GlobalAcc * 1;
+	SceneMan.Scene.GlobalAcc = self.originalSceneAcc * 1.35;
+end
+
+function HighGravityScript:EndScript()
+	SceneMan.Scene.GlobalAcc = self.originalSceneAcc;
 end

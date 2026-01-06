@@ -77,7 +77,3 @@ x/x/x
 22/02/2022
 
 - Mobility+ now allows player to do an initial "jump" before activating jetpack, allowing jetpacks to serve as a sort of double jump. will look into replicating this in source because it's pretty neat
-
-2023
-
-- Tweaks, making sure everything works

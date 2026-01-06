@@ -5,8 +5,10 @@ function ExplodingUnitsScript:UpdateScript()
 				for att in part.Attachables do
 					att:GibThis();
 				end
+
 				part:GibThis();
 			end
+
 			actor:GibThis();
 		end
 	end
