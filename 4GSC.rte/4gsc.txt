@@ -1,0 +1,83 @@
+4zK's Global Script Collection: Community Project version
+
+x/x/x
+
+- Gold for Kills: now gives gold to the nearest actor (that potentially scored the kill) (still no gib death fix!)
+- Immobility: in addition to being able to carry less, actors with only one leg now also walk slower!
+- Fog of War: new "flare" item, expose an area for a limited time!
+
+13/9/2019
+
+- Visible Inventory utilizes DrawBitmapPrimitive for better efficiency, however draw order is different than with MO spam method
+- Finite Ammo now gives mag count based on weapon group, also more text visuals (to-do: resupply system)
+- Dynamic Recoil now takes actor mass and weapon RecoilTransmission to account (to some degree)
+- Limited Jetpacks now depletes AI jetpacks at half speed
+- Mobility jump script is now more like "lunge" script but with higher strength
+- Dropped Item HUD now appears when close to the weapon
+- Digger Nerf now less drastic
+
++ other stuff?
+
+6/12/2019
+
+- removed unnecessary lines from many scripts
+- added some timer checks to some scripts in order to improve performance
+- Snow script: uncommented, now you get snowballs also
+
+01-02/2020
+
+- added things such as mobility+, didn't keep a log. see for yourself
+- recoil script is slightly different
+
+7/3/2020
+
+- CCCP compatibility
+
+18/4/2020
+
+- prepping for first CCCP release
+
+7/5/2020
+
+- prepping for second CCCP release
+
+16/05/2020
+
+- changed "Finite Ammo" name to "Limited Ammo"
+
+22/05/2020
+
+- fixed visual total ammo count to function better with new FG/BG ammo display
+
+21/06/2020
+
+- reinstated "Ignored Weapons" as "Weapons Transfer Damage" that transfers wounds from the weapon to the holder
+
+08/07/2020
+
+- prepping for third CCCP release
+- some tweaks for gib nerf script, for the better or worse??
+- tweaks in Mobility+
+- some cleanup in multiple scripts
+- added Rain variant of Snowing script (cus why not)
+- added Extra HUD which gives a visual representation of reload progress and an additional static crosshair
+
+11/10/2020
+
+- added new hotkey script that doensn't work yet
+
+29/12/2020
+
+- prepping for mod.io release (cleaning up old stuff)
+
+19/07/2021
+
+- Extra HUD script is now implemented in source and therefore deprecated
+
+22/02/2022
+
+- Mobility+ now allows player to do an initial "jump" before activating jetpack, allowing jetpacks to serve as a sort of double jump. will look into replicating this in source because it's pretty neat
+
+2023
+
+- Tweaks, making sure everything works
